@@ -1,53 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <meta charset="UTF-8" name="viewport" content="width=device-width initial-scale=1">
-        <html lang="en">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width initial-scale=1">
         <title>Statsify</title>
         <link rel="stylesheet" href="styles.css">
     </head>
 
 
     <body>
-        <header>
+        <header class="site-header">
             <h1>Statsify</h1>
         </header>
-        <div id="introduction">
-            <h2>Welcome to statsify!</h1>
-            <p>Get your own stats ↓ </h3>
-            <p>Import your files to get your statistics.</p>
-        </div>
-
-        <nav>
-            <h2>How to use</h2>
-            <ul>
-                <li>Download JSONs</li>
-                <li>Privacy</li>
-            </ul>
-            
-            <h2>Get statistics</h2>
-            <ul>
-                <li>Activity</li>
-                <li>Favourites</li>
-                <li>More</li>
-            </ul>
-            <h2>About</h2>
-            <ul>
-                <li>Feedback</li>
-                <li>Contact</li>
-            </ul>
+        <div class="body-content">
+            <nav class="nav-bar">
+                <h2>How to use</h2>
+                <ul>
+                    <li><a href="download_jsons.html"> Download JSONs </a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                </ul>
+                
+                <h2>Get statistics</h2>
+                <ul>
+                    <li><a href="activity.html">Activity</a></li>
+                    <li><a href="favourites.html">Favourites</a></li>
+                    <li>More</li>
+                </ul>
+            </nav>
 
 
-        <nav>
+            <main class="main-content">
+                <div id="introduction">
+                    <h2>Welcome to statsify!</h2>
+                    <p>Get your own stats ↓ </p>
+                    <p>Import your files to get your statistics.</p>
+                </div>
 
-        <div id="import">
-            <label for="files">Import your data</label>
-            <input multiple type="file" name="files" id="files" accept=".json">
-        </div>
-        <div id="results">
-
+                <div class="import">
+                    <h3>Drop your files here!</h3>
+                    <p>Only JSON format is accepted.\n 
+                        <a href="download_jsons.html">Click here</a> for instructions on how to download your JSON files.
+                    </p>
+                    <input type="file" id="files" name="files" multiple>
+                </div>
+            </main>
         </div>
         
 
+        <footer>
+            <h2>Statsify</h2>
+
+            <div class="contact-info">
+                <h4>Contact me</h4>
+                <p>my.email.adress@gmail.com</p>
+                <p>+420 *** *** ***</p>
+            </div>
+            <div class="footer-use">
+                <h3>How to use</h3>
+                <ul>
+                    <li><a href="download_jsons.html">Download JSONs </a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-stats">
+                <h3>Get statistics</h3>
+                <ul>
+                    <li><a href="activity.html">Activity</a></li>
+                    <li><a href="favourites.html">Favourites</a></li>
+                    <li>More</li>
+                </ul>
+            </div>
+        </footer>
+        
+
+    
     </body>
 </html>

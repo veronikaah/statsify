@@ -1,11 +1,100 @@
 
-body{
-    margin:0;
-    font-family: sans-serif;
+html{
+    scroll-behavior: smooth;
 }
-.header{
+body{
+    margin: 0;
+    font-family: 'Arial Narrow', sans-serif;
+    display: flex;
+    flex-direction: column;
+    background-color: black;
+    color: white;
+    height: 100vh;
+}
+
+.site-header{
     background-color: #1DB954;
     color: white;
+    height: 70px;
     width: 100%;
-    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    z-index: 10;
 }
+
+.site-header h1{
+    margin: 0;
+}
+
+
+.body-content{
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    margin-top: 70px;
+}
+
+.nav-bar{
+    position: sticky;
+    top: 70px;
+    width: 150px;
+    align-self: flex-row;
+    /* CHANGE IF MARGIN OR HEADER SIZE CHANGES!!!!*/
+    height: calc(100vh - 70px - 40px); /* if changed change it*/
+    box-sizing: border-box;
+    background-color: #042510/*#292829*/;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px;
+
+    border-style: solid;
+    border-color: #3AA220;
+    border-width: 4px;
+}
+
+.main-content{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main-content h2{
+    font-size: 120px;
+    padding-bottom: 0px;
+    margin-bottom: 10px;
+}
+
+.import{
+    align-items: center;
+    text-align: center;
+
+    border-style: solid;
+    border-color: #3AA220;
+    border-width: 4px;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 20px;;
+
+}
+
+footer{
+    /*background-color: #042510; */
+    background-color: black;
+    color: white;
+    display: flex;
+    flex-direction: row;
+    align-items: top;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* logo at the bottom*/
+footer h2{
+    padding-right: 500px;
+}
+
+

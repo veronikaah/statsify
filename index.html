@@ -4,9 +4,13 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width initial-scale=1">
         <title>Statsify</title>
-        <link rel="stylesheet" href="styles.css">
-        <script src="script.js" defer></script>
-        <script src="analyse.js" defer></script>
+        <link rel="stylesheet" href="styles/styles.css">
+        <script src="libs/sql-wasm.js" defer></script>
+
+       <script src="scripts/store_db.js" defer></script>
+        <script src="scripts/get_data.js" defer></script>
+        <script src="scripts/main.js" defer></script>
+        
     </head>
 
 
@@ -49,14 +53,15 @@
                     <button>Top artists</button>
                     <button>Listening habits</button>
                 </section>                   
+                <section class="import-sec" id="import-sec"
+                    <p>Import your files first to get your statistics.</p>
 
-                <p>Import your files first to get your statistics.</p>
-
-                <div class="import" id="import-div">
-                    <h3>Drop your files here!</h3>
-                    <p>Only JSON format is accepted. <a href="download_jsons.html">Click here</a> for instructions on how to download your JSON files.</p>
-                    <input class="files" type="file" id="files" name="files" multiple>
-                </div>
+                    <div class="import" id="import-div">
+                        <h3>Drop your files here!</h3>
+                        <p>Only JSON format is accepted. <a href="download_jsons.html">Click here</a> for instructions on how to download your JSON files.</p>
+                        <input class="files" type="file" id="files" name="files" multiple>
+                    </div>
+                </section>
             </div>
         </main>
         

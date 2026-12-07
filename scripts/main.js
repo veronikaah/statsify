@@ -8,8 +8,9 @@ const filesInput = document.querySelector("#files");
 async function startPage(){
     const history = await loadData();
     if (history !== undefined){
-        
+        dataUploadedContinue();
     } else {
+        document.querySelector("#import-sec").hidden = false;
         filesInput.addEventListener("change", fileAdded);
     }
 
@@ -69,8 +70,22 @@ async function getHistory(){
 function dataUploadedContinue(){
     const importBox = document.querySelector("#import-sec");
     importBox.style.display = "none";
-    const content = document.querySelector("#content");
-    const p = createElement("p");
+    const p = document.createElement("p");
     p.textContent = "Your files have been uploaded, you may continue:) "
-    content.append(p);
+    document.querySelector("#content").append(p);
+
+    addDeleteHistoryButton();
+}
+
+function addDeleteHistoryButton(){
+    const button = document.createElement("button");
+    button.textContent = "Delete history";
+    button.addEventListener("click", deleteDataAndStartPage);
+    button.classList.add("delete-data-button");
+    document.querySelector("#content").append(button);
+}
+
+async function deleteDataAndStartPage(){
+    await deleteData();
+    location.reload();
 }

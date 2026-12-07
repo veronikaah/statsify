@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width initial-scale=1">
+        <title>Statsify</title>
+        <link rel="stylesheet" href="styles/activity.css">
+        <script src="libs/sql-wasm.js" defer></script>
+        <script src="scripts/store_db.js" defer></script>
+        <script src="scripts/stats.js" defer></script>
+        <script src="scripts/activity.js" defer></script>
+    </head>
+
+
+    <body>
+        <header class="site-header">
+            <h1><a href="index.html">Statsify</a></h1>
+        </header>
+
+        <nav class="nav-bar" id="nav-bar">
+            <h2><a href="index.html">Import your files</a></h2>
+            <h2>How to use</h2>
+            <ul>
+                <li><a href="download_jsons.html"> Download JSONs </a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+            </ul>
+            
+            <h2>Get statistics</h2>
+            <ul>
+                <li><a href="activity.html">Activity</a></li>
+                <li><a href="favourites.html">Favourites</a></li>
+                <li>More</li>
+            </ul>
+        </nav>
+
+        <main class="main-content" id="main-content">
+            <div class="nav-button" id="nav-button">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <h1>Your listening activity</h1>
+            <p>Find out how your listening changes over years/months/days/...</p>
+
+            <div class="mode-buttons">
+                <button id="year">Year</button>
+                <button id="month">Month</button>
+                <button id="day">Date</button>
+                <button id="day_of_week">Day of week</button>
+                <button id="hour">Hour</button>
+            </div>
+
+            <div class="filters">
+                <div class="field">
+                    <label for="music-or-podcasts">Music or podcasts?</label>
+                    <select name="music-or-podcasts" id="music-or-podcasts">
+                        <option value="music">Music</option>
+                        <option value="podcasts">Podcasts</option>
+                        <option value="music-and-podcasts">Music and podcasts</option>
+                    </select>
+                </div>
+                
+                <div class="field">
+                    <label for="year-filter">Year:</label>
+                    <select name="year-filter" id="year-filter">
+                        <option value="none"></option>
+                    </select>
+                </div>
+                
+                <div class="field">
+                    <label for="month-filter">Month:</label>
+                    <select name="month-filter" id="month-filter">
+                        <option value="none"></option>
+                    </select>
+                </div>
+                
+                <div class="field">
+                    <label for="day-filter">Day of month:</label>
+                    <select name="day-filter" id="day-filter">
+                        <option value="none"></option>
+                    </select>
+                </div>
+                
+                <div class="field">
+                    <label for="day-of-week-filter">Day of week:</label>
+                    <select name="day-of-week-filter" id="day-of-week-filter">
+                        <option value="none"></option>
+                    </select>
+                </div>
+                
+                <div class="field">
+                    <label for="hour-filter">Hour:</label>
+                    <select name="hour-filter" id="hour-filter">
+                        <option value="none"></option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="show-results-button" id="show-results-button" disabled>Show results!</button>
+
+            <table id="results">
+                <thead>
+                    <tr id="results-head">
+                    </tr>
+                </thead>
+
+                <tbody id="results-body"></tbody>
+            </table>
+        </main>
+        
+        
+
+        <footer>
+            <h2>Statsify</h2>
+            <section class="links">
+                <div class="links-col">
+                    <h4>Contact me</h4>
+                    <p>my.email.adress@gmail.com</p>
+                    <p>+420 *** *** ***</p>
+                </div>
+                <div class="links-col">
+                    <h3>How to use</h3>
+                    <ul>
+                        <li><a href="download_jsons.html">Download JSONs </a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="links-col">
+                    <h3>Get statistics</h3>
+                    <ul>
+                        <li><a href="activity.html">Activity</a></li>
+                        <li><a href="favourites.html">Favourites</a></li>
+                        <li>More</li>
+                    </ul>
+                </div>
+            </section>
+        </footer>    
+    </body>
+</html>

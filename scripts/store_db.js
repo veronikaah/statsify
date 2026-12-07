@@ -46,3 +46,14 @@ async function deleteData(){
     transact.objectStore("data").delete("database");
     await waitForCompletingTask(transact);
 }
+
+
+function locateSqlFile(filename){
+    return "libs/" + filename;
+}
+
+async function openDatabase(){
+    const bytes = await loadData();
+    const SQL = await initSqlJs({locateFile: locateSqlFile});
+    return new SQL.Database(bytes);
+}

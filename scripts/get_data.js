@@ -6,11 +6,6 @@ async function initDatabase(){
 }
 
 
-
-function locateSqlFile(filename){
-    return "libs/" + filename;
-}
-
 function createTables(db){
     db.run(`CREATE TABLE music (seconds_played INTEGER,
                         year INTEGER, 

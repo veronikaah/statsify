@@ -220,7 +220,7 @@ a {
 
     border: none;
     background-color: #1DB954;
-    color: white;
+    color: black;
     border-radius: 10px;
 
     box-shadow: 0 4px 0 #042510;
@@ -230,6 +230,23 @@ a {
     box-shadow: none;
     transform: translateY(4px);
 }
+
+.delete-data-button{
+    background-color:#1DB954;
+    border: none;
+    padding: 5px;
+    margin: 10px;
+    border-radius: 10px;
+    font-size: 15px;
+
+    box-shadow: 0 4px 0 #042510;
+}
+
+.delete-data-button:active{
+    box-shadow: none;
+    transform: translateY(4px);
+}
+
 
 /*------------------------------------------------------FOOTER -----------------------------------------------------------*/
 

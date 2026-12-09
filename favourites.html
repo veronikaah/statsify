@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width initial-scale=1">
+        <title>Statsify</title>
+        <link rel="stylesheet" href="styles/common.css">
+        <link rel="stylesheet" href="styles/stats_styles.css">
+        <link rel="stylesheet" href="styles/favourites.css">
+        <script src="libs/sql-wasm.js" defer></script>
+        <script src="scripts/start_page_functions.js" defer></script>
+        <script src="scripts/load_results.js" defer></script>
+        <script src="scripts/stats.js" defer></script>
+        <script src="scripts/store_db.js" defer></script>
+        <script src="scripts/favourites.js" defer></script>
+        
+    </head>
+
+
+    <body>
+        <header class="site-header">
+            <h1><a href="index.html">Statsify</a></h1>
+        </header>
+
+        <nav class="nav-bar" id="nav-bar">
+            <h2><a href="index.html">Import your files</a></h2>
+            <h2>How to use</h2>
+            <ul>
+                <li><a href="download_jsons.html"> Download JSONs </a></li>
+                <li><a href="privacy.html">Privacy</a></li>
+            </ul>
+            
+            <h2>Get statistics</h2>
+            <ul>
+                <li><a href="activity.html">Activity</a></li>
+                <li><a href="favourites.html">Favourites</a></li>
+                <li><a href="skipped.html">Most skipped</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content" id="main-content">
+            <div class="nav-button" id="nav-button">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <h1>Your favourites!</h1>
+            <p>Find out who are your top favourite artists or what are your top track!</p>
+
+            <div class="mode-buttons">
+                <button id="track">Tracks</button>
+                <button id="artist">Artists</button>
+                <button id="album">Albums</button>
+                <button id="podcast_name">Podcasts</button>
+            </div>
+
+            <div class="top-or-least-buttons">
+                <button class="left  chosen-mode" id="top">Top favourite</button>
+                <button class="right" id="least">Least favourite</button>
+            </div>
+
+            <div class="filters">
+                <div class="field">
+                    <label for="year-filter">Year:</label>
+                    <select name="year-filter" id="year-filter">
+                        <option value="none"></option>
+                    </select>
+                </div>
+                
+                <div class="field">
+                    <label for="month-filter">Month:</label>
+                    <select name="month-filter" id="month-filter">
+                        <option value="none"></option>
+                    </select>
+                </div>
+                
+                <div class="field">
+                    <label for="day-filter">Day of month:</label>
+                    <select name="day-filter" id="day-filter">
+                        <option value="none"></option>
+                    </select>
+                </div>
+                
+                <div class="field">
+                    <label for="day-of-week-filter">Day of week:</label>
+                    <select name="day-of-week-filter" id="day-of-week-filter">
+                        <option value="none"></option>
+                    </select>
+                </div>
+                
+                <div class="field">
+                    <label for="hour-filter">Hour:</label>
+                    <select name="hour-filter" id="hour-filter">
+                        <option value="none"></option>
+                    </select>
+                </div>
+            </div>
+
+
+            <div class="limit-select">
+                <label for="limit">Limit:</label>
+                <select name="limit" id="limit">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </div>
+
+            <button class="show-results-button" id="show-results-button" disabled>Show results!</button>
+            <h3 id="no-results" hidden>No data for these filters</h3>
+            <table id="results">
+                <thead>
+                    <tr id="results-head">
+                    </tr>
+                </thead>
+
+                <tbody id="results-body"></tbody>
+            </table>
+
+        </main>
+        <footer>
+            <h2>Statsify</h2>
+            <section class="links">
+                <div class="links-col">
+                    <h4>Contact me</h4>
+                    <p>my.email.adress@gmail.com</p>
+                    <p>+420 *** *** ***</p>
+                </div>
+                <div class="links-col">
+                    <h3>How to use</h3>
+                    <ul>
+                        <li><a href="download_jsons.html">Download JSONs </a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="links-col">
+                    <h3>Get statistics</h3>
+                    <ul>
+                        <li><a href="activity.html">Activity</a></li>
+                        <li><a href="favourites.html">Favourites</a></li>
+                        <li><a href="skipped.html">Most skipped</a></li>
+                    </ul>
+                </div>
+            </section>
+        </footer>    
+    </body>
+</html>

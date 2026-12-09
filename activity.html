@@ -4,7 +4,10 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width initial-scale=1">
         <title>Statsify</title>
-        <link rel="stylesheet" href="styles/activity.css">
+        <link rel="stylesheet" href="styles/common.css">
+        <link rel="stylesheet" href="styles/stats_styles.css">
+        <script src="scripts/start_page_functions.js" defer></script>
+        <script src="scripts/load_results.js" defer></script>
         <script src="libs/sql-wasm.js" defer></script>
         <script src="scripts/store_db.js" defer></script>
         <script src="scripts/stats.js" defer></script>
@@ -29,7 +32,7 @@
             <ul>
                 <li><a href="activity.html">Activity</a></li>
                 <li><a href="favourites.html">Favourites</a></li>
-                <li>More</li>
+                <li><a href="skipped.html">Most skipped</a></li>
             </ul>
         </nav>
 
@@ -98,7 +101,7 @@
             </div>
 
             <button class="show-results-button" id="show-results-button" disabled>Show results!</button>
-
+            <h3 id="no-results" hidden>No data for these filters</h3>
             <table id="results">
                 <thead>
                     <tr id="results-head">
@@ -131,7 +134,7 @@
                     <ul>
                         <li><a href="activity.html">Activity</a></li>
                         <li><a href="favourites.html">Favourites</a></li>
-                        <li>More</li>
+                        <li><a href="skipped.html">Most skipped</a></li>
                     </ul>
                 </div>
             </section>

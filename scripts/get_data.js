@@ -15,6 +15,7 @@ function createTables(db){
                         hour INTEGER,
                         minute INTEGER,
                         second INTEGER,
+                        ts TEXT,
 
                         track TEXT,
                         album TEXT,
@@ -36,6 +37,7 @@ function createTables(db){
                         hour INTEGER,
                         minute INTEGER,
                         second INTEGER,
+                        ts TEXT,
 
                         podcast_name TEXT,
                         show_name TEXT,
@@ -90,8 +92,8 @@ function toBool(value){
 function enterData(db, allData){
     db.run("BEGIN");
     /*8 casovych atributu, 4 dulezite data, 5 doplnujici */
-    const insertToMusic = db.prepare("INSERT OR IGNORE INTO music VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    const insertToPodcasts = db.prepare("INSERT OR IGNORE INTO podcasts VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    const insertToMusic = db.prepare("INSERT OR IGNORE INTO music VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    const insertToPodcasts = db.prepare("INSERT OR IGNORE INTO podcasts VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
 
     for (const record of allData){
         
@@ -100,7 +102,7 @@ function enterData(db, allData){
         const year = d.getUTCFullYear();
         const month = d.getUTCMonth() + 1;
         const day = d.getUTCDate();
-        const dayOfWeek = d.getUTCDay()
+        const dayOfWeek = d.getUTCDay() || 7;
 
         const hour = d.getUTCHours();   
         const minute = d.getUTCMinutes();
@@ -117,6 +119,7 @@ function enterData(db, allData){
                 hour,
                 minute,
                 second,
+                record.ts,
 
                 record.master_metadata_track_name,
                 record.master_metadata_album_album_name,
@@ -139,6 +142,7 @@ function enterData(db, allData){
                 hour,
                 minute,
                 second,
+                record.ts,
 
                 record.episode_name,
                 record.episode_show_name,
@@ -194,6 +198,6 @@ async function loadRecords(fileList){
 }
 
 async function prepareData(){
-    const allData = await loadRecords(files.files);
+    const allData = await loadRecords(filesInput.files);
     enterData(db, allData);
 }

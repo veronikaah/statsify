@@ -1,6 +1,4 @@
 
-
-
 function getTimeWindow(db){
     const result = db.exec(`
         WITH plays AS(
@@ -53,7 +51,3 @@ function activity(db, mode, filters){
 }
 
 
-
-function limitResults(values){
-    return values.slice(0, limit);
-}

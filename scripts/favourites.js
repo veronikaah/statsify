@@ -8,7 +8,7 @@ async function startPage(){
     db = await openDatabase();
     navBarListeners();
     createFilters();
-    modeSelectors(["track", "artist", "album", "podcast_name"]);
+    modeSelectors(["track", "artist", "album", "show_name"]);
     limitListener();
     document.querySelector("#top").addEventListener("click", topFavouriteListener);
     document.querySelector("#least").addEventListener("click",leastFavouriteListener);
@@ -77,7 +77,7 @@ function favourites(db, mode, filters){
     let where = "WHERE seconds_played >= 10";
 
     let source;
-    if (mode == "podcast_name"){
+    if (mode == "show_name"){
         source = "podcasts"
     } else{
         source = "music";

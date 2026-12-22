@@ -89,3 +89,35 @@ select{
     box-shadow: none;
     transform: translateY(4px);
 }
+
+table {
+    padding-bottom: 60px;
+}
+
+
+th {
+    background-color: #1DB954;
+    color: black;
+
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+td {
+    background-color: #071b0f;
+
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+td:first-child, th:first-child{
+  border-radius: 5px 0 0 5px;   /* zaoblí levou stranu */
+}
+
+td:last-child, th:last-child {
+  border-radius: 0 5px 5px 0;   /* zaoblí pravou stranu */
+}

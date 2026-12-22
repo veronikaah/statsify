@@ -1,0 +1,5 @@
+startPage();
+
+function startPage(){
+    navBarListeners();
+}

@@ -148,27 +148,11 @@ footer{
     align-items: top;
     justify-content: left;
     gap: 20px;
+    padding-bottom: 10px;
 }
 
 /* logo at the bottom*/
 footer h2{
     padding-left: 80px;
     padding-right: 300px;
-}
-
-
-.links{
-    display: flex;
-    flex-direction: row;
-}
-
-.links-col{
-    padding-left: 50px;
-    padding-right: 50px;
-}
-
-.links ul{
-    list-style: none;
-    padding: 0;
-    margin: 0;  
 }

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width initial-scale=1">
+        <title>Statsify</title>
+        <link rel="stylesheet" href="styles/common.css">
+        <link rel="stylesheet" href="styles/download_jsons.css">
+        <script src="scripts/start_page_functions.js" defer></script>
+        <script src="scripts/download_jsons.js" defer></script>
+        
+    </head>
+
+
+    <body>
+        <header class="site-header">
+            <h1><a href="index.html">Statsify</a></h1>
+        </header>
+
+        <nav class="nav-bar" id="nav-bar">
+            <h2><a href="index.html">Import your files</a></h2>
+            <h2>How to use</h2>
+            <ul>
+                <li><a href="download_jsons.html"> Download JSONs </a></li>
+            </ul>
+            
+            <h2>Get statistics</h2>
+            <ul>
+                <li><a href="activity.html">Activity</a></li>
+                <li><a href="favourites.html">Favourites</a></li>
+                <li><a href="skipped.html">Most skipped</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content" id="main-content">
+            <div class="nav-button" id="nav-button">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <h2>How to download your detailed Spotify listening history (JSON): </h2>
+            <ol>
+                <li>
+                    <span class="number">1</span>
+                    <span>Log into your account in web browser and open the <a target="_blank" href="https://www.spotify.com/cz/account/privacy/">Account Privacy page.</a></span>
+                </li>
+                <li>
+                    <span class="number">2</span>
+                    <span>Scroll down to Download your data.</span>
+                </li>
+                <li>
+                    <span class="number">3</span>
+                    <span>Tick Extended streaming history. This package covers the life of your account, while the basic "Account data" package only includes the past year of streams.</span>
+                </li>
+                <li>
+                    <span class="number">4</span>
+                    <span>Click Request data.</span>
+                </li>
+                <li>
+                    <span class="number">5</span>
+                    <span>Confirm the request using the link Spotify emails you. Without this step, the request is not processed.</span>
+                </li>
+                <li>
+                    <span class="number">6</span>
+                    <span>Wait for a second email with the download link. It can take up to 30 days.</span>
+                </li>
+                <li>
+                    <span class="number">7</span>
+                    <span>Download and unzip the archive. The music history is usually in files named like "Streaming_History_Audio_*.json".</span>
+                </li>
+            </ol>            
+
+        </main>
+        
+        <footer>
+            <h2>Statsify</h2>
+        </footer>    
+    </body>
+</html>

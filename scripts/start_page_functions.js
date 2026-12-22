@@ -2,6 +2,7 @@
 let db;
 let chosenMode = null;
 
+
 function navBarListeners(){
     const navBarButton = document.querySelector("#nav-button");
     const navBar = document.querySelector("#nav-bar");

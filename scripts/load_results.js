@@ -1,4 +1,17 @@
 
+const headerNames = {
+    year: "Year",
+    month: "Month", 
+    day: "Day of month",
+    day_of_week: "Day of week",
+    hour: "Hour",
+    track: "Track name",
+    album: "Album",
+    artist: "Artist",
+    show_name: "Show name",
+    podcast_name: "Podcast name",
+    minutes_played: "Minutes played"
+}
 
 function showTableHandler(rank){
     function showTable(){
@@ -22,7 +35,7 @@ function showTableHandler(rank){
 
         for (const col of result[0].columns){
             const newColumn = document.createElement("th");
-            newColumn.textContent = col;
+            newColumn.textContent = headerNames[col];
             resultsHead.append(newColumn);
         }
         writeResults(result, rank);

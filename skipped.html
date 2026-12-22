@@ -6,6 +6,7 @@
         <title>Statsify</title>
         <link rel="stylesheet" href="styles/common.css">
         <link rel="stylesheet" href="styles/stats_styles.css">
+        <link rel="stylesheet" href="styles/skipped.css">
         <script src="libs/sql-wasm.js" defer></script>
         <script src="scripts/start_page_functions.js" defer></script>
         <script src="scripts/load_results.js" defer></script>
@@ -26,7 +27,6 @@
             <h2>How to use</h2>
             <ul>
                 <li><a href="download_jsons.html"> Download JSONs </a></li>
-                <li><a href="privacy.html">Privacy</a></li>
             </ul>
             
             <h2>Get statistics</h2>
@@ -52,6 +52,11 @@
                 <button id="artist">Artists</button>
                 <button id="album">Albums</button>
                 <button id="podcast_name">Podcasts</button>
+            </div>
+
+            <div class="most-or-least-buttons">
+                <button class="left  chosen-mode" id="most">Most skipped</button>
+                <button class="right" id="least">Least skipped</button>
             </div>
 
             <div class="filters">
@@ -118,28 +123,6 @@
         </main>
         <footer>
             <h2>Statsify</h2>
-            <section class="links">
-                <div class="links-col">
-                    <h4>Contact me</h4>
-                    <p>my.email.adress@gmail.com</p>
-                    <p>+420 *** *** ***</p>
-                </div>
-                <div class="links-col">
-                    <h3>How to use</h3>
-                    <ul>
-                        <li><a href="download_jsons.html">Download JSONs </a></li>
-                        <li><a href="privacy.html">Privacy</a></li>
-                    </ul>
-                </div>
-                <div class="links-col">
-                    <h3>Get statistics</h3>
-                    <ul>
-                        <li><a href="activity.html">Activity</a></li>
-                        <li><a href="favourites.html">Favourites</a></li>
-                        <li><a href="skipped.html">Most skipped</a></li>
-                    </ul>
-                </div>
-            </section>
         </footer>    
     </body>
 </html>

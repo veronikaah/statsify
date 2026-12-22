@@ -1,6 +1,5 @@
 
 let limit = 5;
-let order = "DESC";
 
 startPage();
 
@@ -10,8 +9,6 @@ async function startPage(){
     createFilters();
     modeSelectors(["track", "artist", "album", "show_name"]);
     limitListener();
-    document.querySelector("#top").addEventListener("click", topFavouriteListener);
-    document.querySelector("#least").addEventListener("click",leastFavouriteListener);
     document.querySelector("#show-results-button").addEventListener("click", showTableHandler(true));
 }
 
@@ -55,26 +52,10 @@ function getResult(){
     return favourites(db, chosenMode, getFilters());
 }
 
-function topFavouriteListener(){
-    if (order !== "DESC"){
-        order = "DESC";
-        document.querySelector("#top").classList.add("chosen-mode");
-        document.querySelector("#least").classList.remove("chosen-mode");
-    }
-    
-}
-function leastFavouriteListener(){
-    if (order !== "ASC"){
-        order = "ASC";
-        document.querySelector("#top").classList.remove("chosen-mode");
-        document.querySelector("#least").classList.add("chosen-mode");
-    }
-
-}
 
 
 function favourites(db, mode, filters){
-    let where = "WHERE seconds_played >= 10";
+    let where = "WHERE reason_end = 'trackdone'";
 
     let source;
     if (mode == "show_name"){
@@ -101,7 +82,7 @@ function favourites(db, mode, filters){
         FROM ${source}
         ${where}
         GROUP BY ${mode}${other_atributes}
-        ORDER BY played_x_times ${order}
+        ORDER BY played_x_times DESC
         LIMIT ${limit}
         `);
     return result;

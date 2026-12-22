@@ -1,5 +1,6 @@
 
 let limit = 5;
+let order = "DESC";
 
 startPage();
 
@@ -9,7 +10,27 @@ async function startPage(){
     createFilters();
     modeSelectors(["track", "artist", "album", "podcast_name"]);
     limitListener();
+    document.querySelector("#most").addEventListener("click", mostSkippedListener);
+    document.querySelector("#least").addEventListener("click",leastSkippedListener);
     document.querySelector("#show-results-button").addEventListener("click", showTableHandler(true));
+}
+
+
+function mostSkippedListener(){
+    if (order !== "DESC"){
+        order = "DESC";
+        document.querySelector("#most").classList.add("chosen-mode");
+        document.querySelector("#least").classList.remove("chosen-mode");
+    }
+    
+}
+function leastSkippedListener(){
+    if (order !== "ASC"){
+        order = "ASC";
+        document.querySelector("#most").classList.remove("chosen-mode");
+        document.querySelector("#least").classList.add("chosen-mode");
+    }
+
 }
 
 function limitListener(){
@@ -81,7 +102,7 @@ function skipped(db, mode, filters){
         FROM ${source}
         ${where}
         GROUP BY ${mode}${other_atributes}
-        ORDER BY count DESC
+        ORDER BY count ${order}
         LIMIT ${limit}
         `);
     return result;

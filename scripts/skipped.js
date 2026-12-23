@@ -8,7 +8,7 @@ async function startPage(){
     db = await openDatabase();
     navBarListeners();
     createFilters();
-    modeSelectors(["track", "artist", "album", "podcast_name"]);
+    modeSelectors(["track", "artist", "album", "show_name"]);
     limitListener();
     document.querySelector("#most").addEventListener("click", mostSkippedListener);
     document.querySelector("#least").addEventListener("click",leastSkippedListener);
@@ -78,7 +78,7 @@ function skipped(db, mode, filters){
     let where = "WHERE skipped = true";
 
     let source;
-    if (mode == "podcast_name"){
+    if (mode == "show_name"){
         source = "podcasts"
     } else{
         source = "music";

@@ -10,7 +10,9 @@ const headerNames = {
     artist: "Artist",
     show_name: "Show name",
     podcast_name: "Podcast name",
-    minutes_played: "Minutes played"
+    minutes_played: "Minutes played",
+    count: "Times skipped",
+    played_x_times: "Times played"
 }
 
 function showTableHandler(rank){
